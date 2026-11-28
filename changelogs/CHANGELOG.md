@@ -90,17 +90,22 @@ Feat 005 (#12)
 - Merge pull request #15 from jcook3701/develop
 
 Feat 006 (#14)
+- Feat 007 (#16)
 
-### 🐛 Fixed
+* fix(docs): readme link fixes.
 
-- *(docs)* Readme link fixes.
-- *(docs)* Final readme touchups.
-- *(docs)* Authors notes.
-- *(docs)* Readme license section fix.
+* fix(docs): Final readme touchups.
 
-### 🚀 Added
+* fix(docs): authors notes.
 
-- *(upgrader)* Update to upgrader configuration.
+* fix(docs): readme license section fix.
+
+* chore(upgrade): Update template from cookiecutter-cookiecutter.
+
+* feat(upgrader): Update to upgrader configuration.
+- Merge pull request #17 from jcook3701/develop
+
+Feat 007 (#16)
 ## [0.1.0] - 2025-12-09
 
 ### ⚙️  Miscellaneous

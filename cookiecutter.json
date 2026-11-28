@@ -1,7 +1,7 @@
 {
   "project_name": "github-docs-cookiecutter",
   "project_slug": "{{ cookiecutter.project_name | slugify }}",
-  "author": "Jared Cook",
+  "author": "Jared W. Cook",
   "version": "0.1.0",
   "description": "Cookiecutter for python3 sphinx.",
   "_is_sub_template": true,

@@ -1,6 +1,6 @@
 # pre_gen_project.py for sphinx-cookiecutter
 #
-# SPDX-FileCopyrightText: Copyright (c) 2025-2026, Jared Cook
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026, Jared W. Cook
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
 # This program is free software: you can redistribute it and/or modify
@@ -18,17 +18,13 @@
 
 
 import json
-import os
 
 
 def main() -> None:
-    """Cookiecutter Pre Generation Scripts"""
-    # Detect CI (e.g. GitHub Actions, GitLab CI, etc.)
-    if os.getenv("CI"):
-        print("⚙️  Detected CI environment — skipping GitHub Docs generation.")
-        return
-    context = json.loads("""{{ cookiecutter | jsonify }}""")
-    print(f"Context: {context}")
+    """Validate the rendered documentation context."""
+    context = json.loads(json.loads(r'''{{ cookiecutter | jsonify | tojson }}'''))  # fmt: skip
+    if not isinstance(context, dict):
+        raise ValueError("Invalid Sphinx template context.")
 
 
 if __name__ == "__main__":

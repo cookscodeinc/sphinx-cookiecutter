@@ -1,5 +1,6 @@
-{{ cookiecutter.project_name }} documentation
-====================================
+{% set heading = cookiecutter.project_name.split() | join(" ") ~ " documentation" %}
+{{ heading }}
+{{ "=" * (heading | length) }}
 
 .. toctree::
    :maxdepth: 2

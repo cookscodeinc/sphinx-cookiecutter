@@ -13,7 +13,6 @@
     },
     "__year_range": "2025-2026",
     "_checkout": "main",
-    "_copy_without_render": [],
     "_default_branch": "main",
     "_extensions": [
         "jinja2.ext.do",
@@ -59,7 +58,7 @@
     "python_version": "3.11",
     "repo_url": "https://github.com/jcook3701/sphinx-cookiecutter",
     "template_type": "cookiecutter",
-    "theme": "just-the-docs/just-the-docs@v0.11.0",
+    "theme": "just-the-docs/just-the-docs@v0.12.0",
     "timezone": "America/Los_Angeles",
     "twitter_username": "",
     "version": "0.1.0"

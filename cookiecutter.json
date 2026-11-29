@@ -1,7 +1,9 @@
 {
-  "project_name": "github-docs-cookiecutter",
+  "project_name": "sphinx-cookiecutter",
   "project_slug": "{{ cookiecutter.project_name | slugify }}",
   "author": "Jared W. Cook",
+  "publication_year": "2025",
+  "current_year": "2026",
   "version": "0.1.0",
   "description": "Cookiecutter for python3 sphinx.",
   "_is_sub_template": true,
@@ -11,7 +13,8 @@
   ],
   "_extensions": [
       "jinja2.ext.do",
-      "jinja2.ext.loopcontrols"
+      "jinja2.ext.loopcontrols",
+      "cookiecutter_template_source.TemplateSourceExtension"
   ],
   "_jinja2_env_vars": {
       "lstrip_blocks": true,

@@ -18,31 +18,25 @@
 
 import json
 import os
-
-from nutrimatic.core import make
-from nutrimatic.hooks.post_gen_logic import (
-    generate_docs_templates,
-    get_make_cmds,
-)
+import sys
+from pathlib import Path
 
 
 def main() -> None:
-    """Cookiecutter Post Generation Scripts"""
-    # Detect CI (e.g. GitHub Actions, GitLab CI, etc.)
-    if os.getenv("CI"):
-        print("⚙️  Detected CI environment — skipping GitHub Docs generation.")
+    """Keep documentation generation isolated and honor explicit setup flags."""
+    context = json.loads(json.loads(r'''{{ cookiecutter | jsonify | tojson }}'''))  # fmt: skip
+    if not isinstance(context, dict):
+        raise ValueError("Invalid Sphinx template context.")
+    if os.getenv("CI") or context.get("_is_sub_template"):
         return
+    source = Path(json.loads(r'''{{ template_source_path() | tojson }}'''))  # fmt: skip
+    sys.path.insert(0, str(source / ".cookiecutter_includes" / "hooks"))
+    from core.bash import make  # noqa: PLC0415
+    from post_gen_logic.make import get_make_cmds  # noqa: PLC0415
+
     os.environ["COOKIECUTTER_HOOKS"] = "true"
-
-    # Access cookiecutter context safely
-    context = json.loads("""{{ cookiecutter | jsonify }}""")
-    generate_docs_templates(context)
-
-    # Run make commands to get project seeded
-    make_cmds: list[str] = get_make_cmds(context)
-
-    for cmd in make_cmds:
-        make(cmd)
+    for command in get_make_cmds(context):
+        make(command)
 
 
 if __name__ == "__main__":

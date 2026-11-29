@@ -118,8 +118,8 @@ README_FILE := $(PROJECT_ROOT)/README.md
 # --------------------------------------------------
 # 🔗 Urls
 # --------------------------------------------------
-REPO_URL := https://github.com/jcook3701/sphinx-cookiecutter
-GITHUB_IO_URL := https://jcook3701.github.io/sphinx-cookiecutter
+REPO_URL := https://github.com/cookscodeinc/sphinx-cookiecutter
+GITHUB_IO_URL := https://cookscodeinc.github.io/sphinx-cookiecutter
 # --------------------------------------------------
 # 🐍 Python Settings
 # --------------------------------------------------
@@ -440,7 +440,7 @@ git-init: ## Distributed version control system for tracking changes in source c
 
 git-remote: ## Distributed version control system for tracking changes in source code.
 	$(AT)echo "Running 🌐 Adding remote origin..."
-	$(AT)$(GIT) remote add origin https://github.com/jcook3701/sphinx-cookiecutter.git
+	$(AT)$(GIT) remote add origin https://github.com/cookscodeinc/sphinx-cookiecutter.git
 	$(AT)echo "✅ Remote added!"
 
 github-auth: ## GitHub’s official command line tool for repository and release management.

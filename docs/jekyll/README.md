@@ -1,6 +1,6 @@
 # {{ site.title }}
 
-[![License](https://img.shields.io/github/license/jcook3701/sphinx-cookiecutter)](LICENSE.md)  
+[![License](https://img.shields.io/github/license/cookscodeinc/sphinx-cookiecutter)](LICENSE.md)
 
 **Author:** {{ site.author }}  
 **Version:** {{ site.version }}  
@@ -13,13 +13,13 @@
 
 **CI/CD Check List:**
 
-* ![dependency-check](https://github.com/jcook3701/sphinx-cookiecutter/actions/workflows/dependency-check.yml/badge.svg)
-* ![format-check](https://github.com/jcook3701/sphinx-cookiecutter/actions/workflows/format-check.yml/badge.svg)
-* ![lint-check](https://github.com/jcook3701/sphinx-cookiecutter/actions/workflows/lint-check.yml/badge.svg)
-* ![security-audit](https://github.com/jcook3701/sphinx-cookiecutter/actions/workflows/security-audit.yml/badge.svg)
-* ![spellcheck](https://github.com/jcook3701/sphinx-cookiecutter/actions/workflows/spellcheck.yml/badge.svg)
-* ![tests](https://github.com/jcook3701/sphinx-cookiecutter/actions/workflows/tests.yml/badge.svg)
-* ![typecheck](https://github.com/jcook3701/sphinx-cookiecutter/actions/workflows/typecheck.yml/badge.svg)
+* ![dependency-check](https://github.com/cookscodeinc/sphinx-cookiecutter/actions/workflows/dependency-check.yml/badge.svg)
+* ![format-check](https://github.com/cookscodeinc/sphinx-cookiecutter/actions/workflows/format-check.yml/badge.svg)
+* ![lint-check](https://github.com/cookscodeinc/sphinx-cookiecutter/actions/workflows/lint-check.yml/badge.svg)
+* ![security-audit](https://github.com/cookscodeinc/sphinx-cookiecutter/actions/workflows/security-audit.yml/badge.svg)
+* ![spellcheck](https://github.com/cookscodeinc/sphinx-cookiecutter/actions/workflows/spellcheck.yml/badge.svg)
+* ![tests](https://github.com/cookscodeinc/sphinx-cookiecutter/actions/workflows/tests.yml/badge.svg)
+* ![typecheck](https://github.com/cookscodeinc/sphinx-cookiecutter/actions/workflows/typecheck.yml/badge.svg)
 
 ***
 
@@ -28,18 +28,18 @@
 **Example:** Pull from main branch.  
 1. Pull Project with cookiecutter command:  
 ``` shell
-$ cookiecutter git@github.com:jcook3701/sphinx-cookiecutter.git  
+$ cookiecutter git@github.com:cookscodeinc/sphinx-cookiecutter.git
 ```
 **Example:** Pull from develop branch.  
 1. Pull code from development branch while testing updates.  
 ``` shell
-$ cookiecutter git@github.com:jcook3701/sphinx-cookiecutter.git --checkout develop  
+$ cookiecutter git@github.com:cookscodeinc/sphinx-cookiecutter.git --checkout develop
 ```
 
 ## Advance Examples
 
 **Note:** The real intention of this project is to call it as a hook within other cookiecutter projects as shown below.  
-**Explanation:** [ansible-galaxy-cookiecutter](https://github.com/jcook3701/ansible-galaxy-cookiecutter) template utilizes [nutri-matic](https://github.com/jcook3701/nutri-matic) hooks to pull both this documentation template along with [github-docs-cookiecutter](https://github.com/jcook3701/github-docs-cookiecutter) template into generated project ```$(PROJECT_ROOT)/docs/```.  
+**Explanation:** [ansible-galaxy-cookiecutter](https://github.com/cookscodeinc/ansible-galaxy-cookiecutter) template utilizes [nutri-matic](https://github.com/jcook3701/nutri-matic) hooks to pull both this documentation template along with [github-docs-cookiecutter](https://github.com/cookscodeinc/github-docs-cookiecutter) template into generated project ```$(PROJECT_ROOT)/docs/```.
 
 Utilization of [nutri-matic](https://github.com/jcook3701/nutri-matic) is the optimal way of integrating this template in projects.  
 

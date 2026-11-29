@@ -8,6 +8,7 @@
 
 - Standardize CLA, changelog automation, and Dependabot
 - Reconcile shared registry and Sphinx documentation generation
+- Migrate repository configuration to cookscodeinc
 
 ### ⚙️  Miscellaneous
 
@@ -114,6 +115,9 @@ Feat 007 (#16)
 - Merge pull request #18 from jcook3701/feat-008
 
 feat: reconcile shared registry and Sphinx documentation generation
+- Merge pull request #20 from cookscodeinc/feat-009
+
+feat: migrate repository configuration to cookscodeinc
 ## [0.1.0] - 2025-12-09
 
 ### ⚙️  Miscellaneous

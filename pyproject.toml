@@ -49,9 +49,9 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/jcook3701/sphinx-cookiecutter"
-Repository = "https://github.com/jcook3701/sphinx-cookiecutter"
-Documentation = "https://github.com/jcook3701/sphinx-cookiecutter/docs/jekyll"
+Homepage = "https://github.com/cookscodeinc/sphinx-cookiecutter"
+Repository = "https://github.com/cookscodeinc/sphinx-cookiecutter"
+Documentation = "https://github.com/cookscodeinc/sphinx-cookiecutter/docs/jekyll"
 
 [project.optional-dependencies]
 dev = [

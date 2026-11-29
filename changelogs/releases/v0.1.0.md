@@ -10,6 +10,10 @@
 - Reconcile shared registry and Sphinx documentation generation
 - Migrate repository configuration to cookscodeinc
 
+### 🐛 Fixed
+
+- Preserve branch protections with dedicated CLA storage
+
 ### ⚙️  Miscellaneous
 
 - Feat 001 (#5)

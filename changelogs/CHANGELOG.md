@@ -9,6 +9,7 @@
 - Standardize CLA, changelog automation, and Dependabot
 - Reconcile shared registry and Sphinx documentation generation
 - Migrate repository configuration to cookscodeinc
+- Import shared spelling dictionary
 
 ### 🐛 Fixed
 
@@ -126,6 +127,9 @@ feat: migrate repository configuration to cookscodeinc
 - Merge pull request #22 from cookscodeinc/feat-010
 
 Preserve branch protections with dedicated CLA storage
+- Merge pull request #24 from cookscodeinc/feat-011
+
+feat: Centralize shared spelling and dependency updates
 ## [0.1.0] - 2025-12-09
 
 ### ⚙️  Miscellaneous

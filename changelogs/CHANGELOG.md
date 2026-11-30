@@ -10,6 +10,7 @@
 - Reconcile shared registry and Sphinx documentation generation
 - Migrate repository configuration to cookscodeinc
 - Import shared spelling dictionary
+- Add containerized documentation preview
 
 ### 🐛 Fixed
 
@@ -130,6 +131,20 @@ Preserve branch protections with dedicated CLA storage
 - Merge pull request #24 from cookscodeinc/feat-011
 
 feat: Centralize shared spelling and dependency updates
+- Merge pull request #19 from jcook3701/develop
+
+feat: promote reconciled Sphinx documentation generator
+- Initialize contribution signature storage
+- Merge pull request #21 from cookscodeinc/develop
+
+feat: promote organization repository configuration
+- Merge pull request #23 from cookscodeinc/develop
+
+Promote protected CLA V2 storage
+- Reconcile production branch history
+- Merge pull request #26 from cookscodeinc/feat-012
+
+chore: Reconcile production branch history
 ## [0.1.0] - 2025-12-09
 
 ### ⚙️  Miscellaneous

@@ -10,6 +10,7 @@
 - Reconcile shared registry and Sphinx documentation generation
 - Migrate repository configuration to cookscodeinc
 - Import shared spelling dictionary
+- Add containerized documentation preview
 
 ### 🐛 Fixed
 

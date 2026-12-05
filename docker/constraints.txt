@@ -101,7 +101,7 @@ pytest==9.2.0
 pytest-cookies==0.7.0
 pytest-cov==7.1.0
 python-dateutil==4.0.0
-python-discovery==1.9.8
+python-discovery==1.9.9
 python-dotenv==1.2.4
 python-levenshtein==0.27.5
 python-slugify==9.2.0

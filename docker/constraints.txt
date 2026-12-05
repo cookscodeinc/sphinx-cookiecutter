@@ -109,7 +109,7 @@ pytokens==0.4.1
 pyyaml==6.0.4
 questionary==2.1.1
 rapidfuzz==3.14.6
-regex==2026.11.25
+regex==2026.11.30
 requests==2.34.2
 requirements-parser==0.13.1
 rich==15.0.0

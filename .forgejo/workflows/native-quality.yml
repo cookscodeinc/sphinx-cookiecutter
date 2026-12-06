@@ -60,7 +60,8 @@ jobs:
         env:
           HTTPS_PROXY: "http://192.168.253.65:3128"
           HTTP_PROXY: "http://192.168.253.65:3128"
-          NO_PROXY: "192.168.253.65"
+          NO_PROXY: "localhost,127.0.0.1,::1,192.168.253.65"
+          no_proxy: "localhost,127.0.0.1,::1,192.168.253.65"
           PIP_DISABLE_PIP_VERSION_CHECK: "1"
         run: |
           set -euo pipefail
@@ -70,7 +71,7 @@ jobs:
           chown -R ci:ci .
           as_ci() {
             runuser -u ci -- env HOME=/home/ci PATH="$PATH" PWD="$PWD" \
-              HTTPS_PROXY="$HTTPS_PROXY" HTTP_PROXY="$HTTP_PROXY" NO_PROXY="$NO_PROXY" \
+              HTTPS_PROXY="$HTTPS_PROXY" HTTP_PROXY="$HTTP_PROXY" NO_PROXY="$NO_PROXY" no_proxy="$no_proxy" \
               PIP_DISABLE_PIP_VERSION_CHECK=1 "$@"
           }
           as_ci make CI=1 python-install

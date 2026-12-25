@@ -1,8 +1,4 @@
-"""nutri-matic Package
-
-© All rights reserved. Jared W. Cook
-
-See the LICENSE file for more details.
-
-Author: Jared W. Cook
-"""
+# pre_gen_logic/checks/__init__.py for cookiecutter-cookiecutter
+#
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026, Jared W. Cook
+# SPDX-License-Identifier: AGPL-3.0-or-later

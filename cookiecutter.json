@@ -1,7 +1,7 @@
 {
   "project_name": "sphinx-cookiecutter",
   "project_slug": "{{ cookiecutter.project_name | slugify }}",
-  "author": "Jared W. Cook",
+  "author": "Example Author",
   "publication_year": "2025",
   "current_year": "2026",
   "version": "0.1.0",

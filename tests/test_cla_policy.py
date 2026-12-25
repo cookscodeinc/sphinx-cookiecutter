@@ -36,8 +36,9 @@ def test_agreement_matches_workflow() -> None:
     assert steps[-1]["with"]["custom-pr-sign-comment"] == PHRASE
     assert PHRASE in document
     assert PHRASE in (ROOT / ".github/CONTRIBUTING.md").read_text()
+    answers = json.loads((ROOT / "docs/cookiecutter_input.json").read_text())
     assert set(steps[-1]["with"]["allowlist"].split(",")) == {
-        "jcook3701",
+        answers["github_username"],
         "cookscodeinc-bot",
         "github-actions[bot]",
         "dependabot[bot]",

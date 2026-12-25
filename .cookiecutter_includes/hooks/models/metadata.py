@@ -55,11 +55,11 @@ class Metadata(BaseModel):
 
             return cls(
                 version=pkg_meta_dict.get("Version", "0.1.0"),
-                author=pkg_meta_dict.get("Author", "Jared W. Cook"),
+                author=pkg_meta_dict.get("Author", "Unknown"),
                 license=pkg_meta_dict.get("License", "MIT"),
             )
         except PackageNotFoundError:
             return DEFAULT_METADATA
 
 
-DEFAULT_METADATA = Metadata(version="0.1.0", author="Jared W. Cook", license="MIT")
+DEFAULT_METADATA = Metadata(version="0.1.0", author="Unknown", license="MIT")

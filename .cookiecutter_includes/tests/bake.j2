@@ -70,7 +70,7 @@ def test_bake_with_defaults(cookies: Cookies) -> None:
         "typescript"] -%}
 
     {% if template_type == "ansible" -%}
-        jcook3701.test_project
+        example.test_project
     {%- elif template_type == "python" -%}
         test_project
     {%- elif template_type in use_default_slug -%}

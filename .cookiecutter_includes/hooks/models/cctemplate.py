@@ -43,7 +43,7 @@ class CCTemplate(BaseModel):
     language: str | None = None  # e.g. "python", "node", "ansible"
     license: str | None = "MIT"  # default license
     version: str | None = "0.1.0"  # template versioning
-    maintainer: str | None = None  # "Jared W. Cook", etc.
+    maintainer: str | None = None  # "Example Author", etc.
     project_type: str | None = None  # "library", "service", "cli"...
 
     # ─── cookiecutter input variables (template-specific) ───

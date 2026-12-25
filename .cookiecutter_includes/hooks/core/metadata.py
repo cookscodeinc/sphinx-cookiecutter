@@ -54,10 +54,10 @@ def init_metadata() -> None:
 
     except PackageNotFoundError:
         version = "0.1.0"
-        author = "Jared W. Cook"
+        author = "Unknown"
         _license = "MIT"
 
-    _copyright = "2025 Jared W. Cook"
+    _copyright = f"2025 {author}"
 
     # Write values back into module-level variables
     globals()["__version__"] = version

@@ -16,8 +16,6 @@
         "lstrip_blocks": true,
         "trim_blocks": true
     },
-    "_output_dir": "/home/user/projects/sphinx-cookiecutter/.git/cookiecutter/sphinx-cookiecutter/docs/_tmp_docs",
-    "_repo_dir": "/home/user/.cookiecutters/github-docs-cookiecutter",
     "_template": "https://github.com/cookscodeinc/github-docs-cookiecutter.git",
     "author": "Jared W. Cook",
     "buymeacoffee_username": "jcook3701",

@@ -32,8 +32,6 @@
         "lstrip_blocks": true,
         "trim_blocks": true
     },
-    "_output_dir": "/home/user/projects/sphinx-cookiecutter/.git/cookiecutter",
-    "_repo_dir": "/home/user/.cookiecutters/cookiecutter-cookiecutter",
     "_template": "git@github.com:cookscodeinc/cookiecutter-cookiecutter.git",
     "add_github_docs": true,
     "add_sphinx_docs": false,

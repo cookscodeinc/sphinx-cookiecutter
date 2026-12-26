@@ -213,9 +213,6 @@ feat: add container development toolchain
 
 * lint fixes
 
----------
-
-Co-authored-by: jcook3701 <jcook3701@gmail.com>
 - Develop (#4)
 
 * ci/cd updates.
@@ -244,6 +241,3 @@ Co-authored-by: jcook3701 <jcook3701@gmail.com>
 
 * fix(readme): correction to Advance examples.
 
----------
-
-Co-authored-by: jcook3701 <jcook3701@gmail.com>

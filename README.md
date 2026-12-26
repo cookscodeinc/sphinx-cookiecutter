@@ -1,6 +1,6 @@
 <!--
   Auto-generated file. Do not edit directly.
-  Edit /home/user/projects/cookscodeinc/sphinx-cookiecutter/docs/jekyll/README.md instead.
+  Edit docs/jekyll/README.md instead.
   Run ```make readme``` to regenerate this file
 -->
 <h1 id="sphinx-cookiecutter">sphinx-cookiecutter</h1>

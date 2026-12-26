@@ -112,7 +112,7 @@ def test_the_folder_a_project_is_made_in_does_not_count(tmp_path: Path) -> None:
     folder = tmp_path / f"pytest-of-{user}"
     folder.mkdir()
     project = bake(folder, CUSTOMER)
-    assert str(folder) in (project / "docs/cookiecutter_input.json").read_text()
+    assert str(folder) not in (project / "docs/cookiecutter_input.json").read_text()
     assert leaks(project) == []
 
 

@@ -21,6 +21,10 @@ conventional_commits = true
 filter_unconventional = false
 include_commits = "all"
 
+# A co-author line carries a person's mail address; the changelog does not repeat it.
+commit_preprocessors = [
+    { pattern = '(?im)^co-authored-by:.*\n?', replace = "" },
+]
 commit_parsers = [
     { message = "^init", group = "🌱 Init", type = "init" },
     { message = "^feat", group = "🚀 Added", type = "feat" },

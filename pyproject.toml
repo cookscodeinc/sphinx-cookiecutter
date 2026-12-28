@@ -26,7 +26,7 @@ name = "sphinx-cookiecutter"
 version = "0.1.0"
 description = "sphinx cookiecutter template generation."
 authors = [
-    { name="Jared W. Cook", email="jcook3701+github@gmail.com" }
+    { name="Jared W. Cook", email="contact@cookscodeinc.com" }
 ]
 readme = "README.md"
 license = "AGPL-3.0-or-later"

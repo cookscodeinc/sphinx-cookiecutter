@@ -9,7 +9,6 @@ docs/cookiecutter_input.json, the recorded answers this repository itself was ma
 """
 
 import json
-import re
 from pathlib import Path
 
 import pytest
@@ -44,7 +43,8 @@ def owner_values() -> tuple[str, set[str]]:
     """The owner's name, and every value that must not reach anybody else's project."""
     answers = json.loads((ROOT / RECORD).read_text())
     values = {str(answers[key]).casefold() for key in PERSONAL}
-    values.add(re.split(r"[+@]", answers["email"].casefold())[0])
+    if "+" in answers["email"]:  # a personal mailbox; a role address such as contact@ names nobody
+        values.add(answers["email"].casefold().split("+")[0])
     # The account name without its digits is the user name in the owner's home folder.
     values.add(answers["github_username"].casefold().rstrip("0123456789"))
     assert all(len(value) > 4 for value in values), "a recorded answer is missing"

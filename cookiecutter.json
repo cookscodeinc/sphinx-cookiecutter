@@ -1,11 +1,160 @@
 {
-  "project_name": "github-docs-cookiecutter",
-  "package_name": "{{ cookiecutter.project_name|lower|replace('-', '_') }}",
-  "author": "Jared Cook",
+  "project_name": "project-name-cookiecutter",
+  "project_slug": "{{ cookiecutter.project_name | slugify }}",
+  "company": null,
+  "author": "Jared W. Cook",
+  "email": "contact@cookscodeinc.com",
   "version": "0.1.0",
-  "description": "Cookiecutter for python3 sphinx.",
+  "timezone": [
+    "America/Los_Angeles"
+  ],
+  "license": [
+    "AGPL-3.0-or-later",
+    "AGPL-3.0-only",
+    "GPL-3.0-or-later",
+    "GPL-3.0-only",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "BSD-2-Clause",
+    "0BSD",
+    "MIT",
+    "Unlicense"
+  ],
+  "contribution_model": [
+    "CLA",
+    "DCO"
+  ],
+  "changelog": [
+    "none",
+    "git-cliff",
+    "antsibull"
+  ],
+  "publication_year": "2025",
+  "current_year": "{% now 'local', '%Y' %}",
+  "__year_range": "{% if cookiecutter.publication_year == cookiecutter.current_year %}{{ cookiecutter.current_year }}{% else %}{{ cookiecutter.publication_year }}-{{ cookiecutter.current_year }}{% endif %}",
+  "copyright": "Copyright (c) {{ cookiecutter.__year_range }}, {{ cookiecutter.author }}",
+  "description": "Description of cookiecutter template project.",
+  "python_version": [
+    "3.11",
+    "3.10"
+  ],
+  "__python": {
+    "package_name": "{{ cookiecutter.project_slug }}",
+    "project_name": "{{ cookiecutter.project_slug }}",
+    "pytest": null,
+    "build": null,
+    "cookiecutter": null,
+    "pre_commit": false,
+    "cookiecutter_project_upgrader": true,
+    "target_version": "py{{ cookiecutter.python_version|replace('.', '') }}",
+    "keywords": [
+      "python3",
+      "cookiecutter",
+      "template",
+      "automation"
+    ]
+  },
+  "__gcc": {
+    "cmake": null,
+    "cppcheck": false,
+    "clang_format": false,
+    "ctest": null,
+    "gdb": false,
+    "cpack": false
+  },
+  "__ruby": {
+    "bundler": null,
+    "rake": null,
+    "rspec": null,
+    "rubocop": false
+  },
+  "__rust": {
+    "built_in": null,
+    "git_cliff": true
+  },
+  "__typescript": {
+    "built_in": false,
+    "eslint": false,
+    "npm": null,
+    "prettier": false,
+    "storybook": false,
+    "tsc": null,
+    "typedoc": false,
+    "vitest": false
+  },
+  "__ansible": {
+    "galaxy": null,
+    "lint": false,
+    "molecule": false
+  },
+  "_ros2": {
+    "ament_lint_common": false,
+    "bloom": false,
+    "colcon": null,
+    "rosdep": false
+  },
+  "__tools": {
+    "github": true,
+    "git": true,
+    "docker": false,
+    "podman": false
+  },
+  "ga_tracking": "",
+  "github_org": null,
+  "github_username": "jcook3701",
+
+  "github_io": "https://{{ cookiecutter.github_org or cookiecutter.github_username }}.github.io/{{ cookiecutter.project_slug }}",
+  "repo_url": "https://github.com/{{ cookiecutter.github_org or cookiecutter.github_username }}/{{ cookiecutter.project_slug }}",
+  "twitter_username": "",
+  "linkedin_usercode": "",
+  "buymeacoffee_username": "",
+  "theme": [
+    "just-the-docs/just-the-docs@v0.12.0",
+    "just-the-docs/just-the-docs@v0.11.0",
+    "pmarsceill/just-the-docs",
+    "carlosperate/jekyll-theme-rtd"
+  ],
+  "template_type": [
+    "ansible",
+    "c/c++",
+    "cookiecutter",
+    "documentation",
+    "python",
+    "ros2",
+    "ruby",
+    "rust",
+    "typescript"
+  ],
+  "__meta": {
+    "is_python": "False",
+    "is_ansible": "False",
+    "is_cookiecutter": "True",
+    "needs_pypi": "False"
+  },
+  "_hooks": {
+    "post_gen_make_cmds": {
+      "python-install": true,
+      "git-init": true,
+      "pre-commit-init": false,
+      "changelog": false,
+      "build-docs": false
+    }
+  },
+  "_default_branch": "main",
   "_copy_without_render": [
-    "README.md",
-    "_includes/*"
-  ]
+    ".github/workflows/*"
+  ],
+  "_extensions": [
+    "jinja2.ext.do",
+    "jinja2.ext.loopcontrols",
+    "jinja2_time.TimeExtension",
+    "jinja2.ext.debug",
+    "cookiecutter_template_source.TemplateSourceExtension"
+  ],
+  "_jinja2_env_vars": {
+    "lstrip_blocks": true,
+    "trim_blocks": true
+  },
+  "add_github_docs": true,
+  "add_sphinx_docs": false
 }

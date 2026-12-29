@@ -1,0 +1,262 @@
+{#
+# contributor-assistant.j2 for cookiecutter-cookiecutter
+#
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026, Jared W. Cook
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as
+# published by the Free Software Foundation, either version 3 of the
+# License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#}
+
+
+{% macro create_cla() %}
+{% import '.cookiecutter_includes/license/__init__.j2' as license_macros with context %}
+{{- license_macros.license_header.create(
+  cookiecutter.license,
+  cookiecutter.copyright,
+  cookiecutter.project_slug,
+  file_name=cookiecutter.contribution_model|lower ~ '.yml',
+  comment_style='hash') -}}
+{% set model = cookiecutter.contribution_model | upper %}
+{% set signing_text = "I have read the " ~ cookiecutter.project_slug ~ " CLA v2.0 and I hereby sign the CLA" if model == "CLA" else "I have read the DCO Document and I hereby sign the DCO" %}
+---
+name: "{{ cookiecutter.contribution_model | upper }} Assistant"
+on:
+  issue_comment:
+    types: [created]
+  pull_request_target:
+    types: [
+      opened,
+      closed,
+      reopened,
+      synchronize
+    ]
+
+# explicitly configure permissions, in case your GITHUB_TOKEN
+# workflow permissions are set to read-only in repository settings
+permissions:
+  actions: write
+  contents: write # this can be 'read' if the signatures are in remote repository
+  pull-requests: write
+  issues: write
+  statuses: write
+
+concurrency:
+  group: cla-signatures
+  cancel-in-progress: false
+
+jobs:
+  CLAAssistant:
+    runs-on: ubuntu-latest
+{% if model == "CLA" %}
+    timeout-minutes: 5
+{% endif %}
+    if: >-
+      (github.event_name == 'issue_comment' &&
+      github.event.issue.pull_request != null &&
+      (github.event.comment.body == 'recheck' ||
+      github.event.comment.body ==
+      '{{ signing_text }}')) ||
+      (github.event_name == 'pull_request_target' &&
+      (github.event.action != 'closed' || github.event.pull_request.merged == true))
+    steps:
+{% if model == "CLA" %}
+      - name: Verify versioned agreement is published
+        env:
+          GH_TOKEN: {% raw %}${{ secrets.GITHUB_TOKEN }}{% endraw +%}
+          AGREEMENT_BRANCH: {% raw %}${{ github.event.repository.default_branch }}{% endraw +%}
+        run: |
+          set -euo pipefail
+          actual=$(gh api --method GET "repos/$GITHUB_REPOSITORY/contents/cla/v2/agreement.md" \
+            -f ref="$AGREEMENT_BRANCH" --jq .sha)
+          if [[ "$actual" != "CLA_AGREEMENT_BLOB_SHA" ]]; then
+            echo "CLA V2 agreement is not the reviewed version." >&2
+            exit 1
+          fi
+{% endif %}
+      - name: Validate contributor coverage
+        if: github.event.action != 'closed'
+        env:
+          GH_TOKEN: {% raw %}${{ secrets.GITHUB_TOKEN }}{% endraw +%}
+          PR_NUMBER: {% raw %}${{ github.event.pull_request.number || github.event.issue.number }}{% endraw +%}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          endpoint="repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER"
+          count=$(gh api "$endpoint" --jq .commits)
+          if [[ ! "$count" =~ ^[1-9][0-9]*$ ]] || (( count > 100 )); then
+            echo "CLA verification requires a pull request with 1 to 100 commits." >&2
+            exit 1
+          fi
+          commits=$(gh api "$endpoint/commits" -f per_page=100 --method GET)
+          if ! jq -e --argjson count "$count" \
+            'type == "array" and length == $count and
+            all(.[]; .author != null and
+            (.author.id | type == "number") and
+            (.author.login | type == "string" and length > 0))' \
+            <<< "$commits" >/dev/null; then
+            echo "Every commit must have an associated GitHub author; no contributor may be omitted." >&2
+            exit 1
+          fi
+      - name: Initialize signature storage if missing
+        if: github.event.action != 'closed'
+        env:
+          GH_TOKEN: {% raw %}${{ secrets.GITHUB_TOKEN }}{% endraw +%}
+          SIGNATURE_BRANCH: "cla-signatures"
+          SIGNATURE_PATH: "{{ model | lower }}/{{ "v2" if model == "CLA" else "v1" }}/signatures.json"
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/contents/$SIGNATURE_PATH"
+          if result=$(gh api --method GET "$endpoint" -f ref="$SIGNATURE_BRANCH" --silent 2>&1); then
+            exit 0
+          fi
+          if [[ "$result" != *"HTTP 404"* ]]; then
+            printf '%s\n' "$result" >&2
+            exit 1
+          fi
+          content=$(printf '%s\n' '{"signedContributors":[]}' | base64 -w 0)
+          # The absence of a file SHA ensures this request cannot overwrite a record.
+          if ! gh api --method PUT "$endpoint" \
+            -f branch="$SIGNATURE_BRANCH" \
+            -f message="chore: initialize contribution signature storage" \
+            -f content="$content" --silent; then
+            # Another run may have initialized storage in the meantime.
+            gh api --method GET "$endpoint" -f ref="$SIGNATURE_BRANCH" --silent
+          fi
+      - name: "{{ cookiecutter.contribution_model | upper }} Assistant"
+        uses: contributor-license/cla-action@2e483ec09841118c52af4716e8875eb9832d1dd2 # v1.0.1
+        env:
+          GITHUB_TOKEN: {% raw %}${{ secrets.GITHUB_TOKEN }}{% endraw +%}
+        with:
+          # New agreement versions require separate signature records.
+          path-to-signatures: "{{ model | lower }}/{{ "v2" if model == "CLA" else "v1" }}/signatures.json"
+{% if model == "CLA" %}
+          path-to-document: "https://github.com/{% raw %}${{ github.repository }}{% endraw %}/blob/\
+            {% raw %}${{ github.event.repository.default_branch }}{% endraw %}/cla/v2/agreement.md"
+{% else %}
+          path-to-document: >-
+            {{ cookiecutter.github_io }}/manual/developer-resources/{{ model | lower }}
+{% endif %}
+          # This branch must allow signature commits from GITHUB_TOKEN.
+          branch: "cla-signatures"
+          # Exact account names only; do not exempt arbitrary usernames containing "bot".
+          allowlist: "{{ cookiecutter.github_username }}{% if cookiecutter.github_org | default("") == "cookscodeinc" %},cookscodeinc-bot{% endif %},github-actions[bot],dependabot[bot]"
+          custom-pr-sign-comment: "{{ signing_text }}"
+          create-file-commit-message: "chore({{ model }}): Create signature records."
+          signed-commit-message: "chore({{ model }}): $contributorName has signed the {{ model }}."
+          lock-pullrequest-aftermerge: true
+          use-dco-flag: {{ "true" if model == "DCO" else "false" }}
+{% endmacro %}
+
+{% macro create_dco() %}
+{% import '.cookiecutter_includes/license/__init__.j2' as license_macros with context %}
+{{- license_macros.license_header.create(
+  cookiecutter.license,
+  cookiecutter.copyright,
+  cookiecutter.project_slug,
+  file_name='dco.yml',
+  comment_style='hash') -}}
+---
+name: DCO
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+# Inspect API metadata only. Never check out or execute pull request code.
+permissions:
+  pull-requests: read
+  contents: read
+
+jobs:
+  DCO:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify commit sign-offs
+        env:
+          GH_TOKEN: {% raw %}${{ secrets.GITHUB_TOKEN }}{% endraw +%}
+          PR_NUMBER: {% raw %}${{ github.event.pull_request.number }}{% endraw +%}
+          EXPECTED_HEAD: {% raw %}${{ github.event.pull_request.head.sha }}{% endraw +%}
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          import os
+          import re
+          import subprocess
+
+          def api(endpoint):
+              return json.loads(subprocess.check_output(
+                  ["gh", "api", "--method", "GET", endpoint],
+                  text=True,
+              ))
+
+          def main():
+              number = os.environ["PR_NUMBER"]
+              head = os.environ["EXPECTED_HEAD"]
+              if not re.fullmatch(r"[1-9][0-9]*", number):
+                  raise SystemExit("Invalid pull request number.")
+              if not re.fullmatch(r"[0-9a-f]{40}", head):
+                  raise SystemExit("Invalid pull request head.")
+              endpoint = f"repos/{os.environ['GITHUB_REPOSITORY']}/pulls/{number}"
+              before = api(endpoint)
+              count = before["commits"]
+              if before["head"]["sha"] != head:
+                  raise SystemExit("Pull request head changed; rerun the check.")
+              if type(count) is not int or not 1 <= count <= 250:
+                  raise SystemExit("DCO check requires 1 to 250 commits; split larger pull requests.")
+
+              commits = []
+              for page in range(1, (count + 99) // 100 + 1):
+                  commits.extend(api(f"{endpoint}/commits?per_page=100&page={page}"))
+              shas = [entry["sha"] for entry in commits]
+              if len(shas) != count or len(set(shas)) != count or shas[-1] != head:
+                  raise SystemExit("Incomplete or inconsistent commit list.")
+
+              failed = 0
+              for entry in commits:
+                  commit = entry["commit"]
+                  author = commit.get("author") or {}
+                  name, email = author.get("name"), author.get("email")
+                  if not isinstance(name, str) or not isinstance(email, str):
+                      failed += 1
+                      continue
+                  if not name.strip() or not email.strip() or any(
+                      ch in name + email for ch in "\r\n<>"
+                  ):
+                      failed += 1
+                      continue
+                  trailers = subprocess.check_output(
+                      ["git", "interpret-trailers", "--parse"],
+                      input=commit["message"], text=True,
+                  ).splitlines()
+                  expected = f"{name} <{email}>"
+                  if not any(
+                      key.strip().casefold() == "signed-off-by" and value.strip() == expected
+                      for line in trailers
+                      for key, separator, value in [line.partition(":")]
+                      if separator
+                  ):
+                      failed += 1
+              after = api(endpoint)
+              if after["head"]["sha"] != head or after["commits"] != count:
+                  raise SystemExit("Pull request changed during verification.")
+              if failed:
+                  raise SystemExit(f"DCO: {failed} of {count} commits lack the author's sign-off.")
+              print(f"DCO: all {count} commits have the author's sign-off.")
+
+          if __name__ == "__main__":
+              main()
+          PYTHON
+{% endmacro %}
+
+{% macro create() %}{{ create_dco() if cookiecutter.contribution_model | upper == "DCO" else create_cla() }}{% endmacro %}

@@ -1,0 +1,131 @@
+{#
+# forgejo-cla.j2 for cookiecutter-cookiecutter
+#
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026, Jared W. Cook
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as
+# published by the Free Software Foundation, either version 3 of the
+# License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#}
+
+
+{% macro create() %}
+{% import '.cookiecutter_includes/license/__init__.j2' as license_macros with context %}
+{{- license_macros.license_header.create(
+  cookiecutter.license,
+  cookiecutter.copyright,
+  cookiecutter.project_slug,
+  file_name='cla.yml',
+  comment_style='hash') -}}
+{% raw %}
+---
+# Forgejo-native CLA check: the same rule as the GitHub CLA Assistant workflow. GitHub ignores this file.
+# Every commit in the pull request needs a known author who is on the CLA allowlist
+# (.github/workflows/cla.yml `allowlist:` on the base branch) or has signed
+# (cla/v2/signatures.json on the cla-signatures branch). Read-only; uses only the automatic job token.
+# To sign: read cla/v2/agreement.md and post its signing sentence as a comment on the pull request. Forgejo does
+# not record that comment by itself: a maintainer checks it, adds the account name to cla/v2/signatures.json on
+# the cla-signatures branch and runs this check again.
+# It needs a runner with the label "docker" whose image has Python 3, and no settings.
+# A site may set these in its runner's job environment (runner.envs):
+#   COOKSCODEINC_FORGEJO_URL   Forgejo's address as jobs reach it, when that is not its public address.
+#   COOKSCODEINC_CLA_ACCOUNTS  JSON: "local" maps Forgejo accounts and "email" maps commit emails to the names used
+#                              in the CLA files; "allowlist" names accounts allowed in every repository of the site.
+name: "cla"
+
+on:
+  pull_request:
+    branches: ["develop", "{% endraw %}{{ cookiecutter._default_branch | default("main") }}{% raw %}"]
+
+permissions:
+  contents: "read"
+  pull-requests: "read"
+
+jobs:
+  cla:
+    runs-on: "docker"
+    timeout-minutes: 5
+    steps:
+      - name: "Check every commit author against the CLA allowlist and signatures"
+        env:
+          JOB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+          SERVER_URL: "${{ github.server_url }}"
+          REPOSITORY: "${{ github.repository }}"
+          PR_NUMBER: "${{ github.event.pull_request.number }}"
+          BASE_REF: "${{ github.event.pull_request.base.ref }}"
+        run: |
+          python3 -I - <<'PY'
+          import base64, json, os, re, sys, urllib.error, urllib.request
+
+          SERVER = os.environ.get("COOKSCODEINC_FORGEJO_URL") or os.environ["SERVER_URL"]
+          API = SERVER.rstrip("/") + "/api/v1/repos/" + os.environ["REPOSITORY"]
+          ACCOUNTS = json.loads(os.environ.get("COOKSCODEINC_CLA_ACCOUNTS") or "{}")
+          LOCAL_TO_GITHUB = ACCOUNTS.get("local", {})
+          EMAIL_TO_GITHUB = {email.lower(): login for email, login in ACCOUNTS.get("email", {}).items()}
+          SITE_ALLOWLIST = set(ACCOUNTS.get("allowlist", []))
+
+          def get(path):
+              request = urllib.request.Request(API + path, headers={"Authorization": "token " + os.environ["JOB_TOKEN"]})
+              try:
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as error:
+                  if error.code == 404:
+                      return None
+                  raise
+
+          def text(path, ref):
+              item = get(f"/contents/{path}?ref={ref}")
+              return base64.b64decode(item["content"]).decode() if item and item.get("content") else None
+
+          number = os.environ["PR_NUMBER"]
+          if not re.fullmatch(r"[1-9][0-9]*", number):
+              sys.exit("CLA check needs a pull request number")
+          # Forgejo caps a page at its own maximum (50 by default), so read pages until one is empty.
+          commits, page = [], 1
+          while batch := get(f"/pulls/{number}/commits?limit=50&page={page}"):
+              commits += batch
+              page += 1
+          if not commits:
+              sys.exit("CLA verification found no commits in this pull request.")
+
+          allowlist = set(SITE_ALLOWLIST)
+          workflow = text(".github/workflows/cla.yml", os.environ["BASE_REF"])
+          if workflow and (match := re.search(r'^\s*allowlist:\s*"?([^"\n]+)"?', workflow, re.M)):
+              allowlist |= {name.strip() for name in match.group(1).split(",") if name.strip()}
+          signatures = text("cla/v2/signatures.json", "cla-signatures")
+          signed = set()
+          if signatures:
+              signed = {entry.get("name") for entry in json.loads(signatures).get("signedContributors", [])}
+
+          missing = []
+          for commit in commits:
+              author = commit.get("author") or {}
+              login = author.get("login") or author.get("username")
+              email = commit["commit"]["author"]["email"].lower()
+              github = LOCAL_TO_GITHUB.get(login, login) if login else EMAIL_TO_GITHUB.get(email)
+              if not github and (match := re.fullmatch(r"(?:\d+\+)?([a-z0-9-]+(?:\[bot\])?)@users\.noreply\.github\.com", email)):
+                  github = match.group(1)
+              if not github or (github not in allowlist and github not in signed):
+                  missing.append(f"{commit['sha'][:10]} {commit['commit']['author']['email']} -> {github or 'no account'}")
+          print(f"{len(commits)} commit(s); allowlist={sorted(allowlist)}; signed={len(signed)}")
+          if missing:
+              print("Commits without a CLA:", *missing, sep="\n  ")
+              print("To sign: read cla/v2/agreement.md and post its signing sentence as a comment on the pull "
+                    "request. Forgejo does not record that comment by itself: a maintainer checks it, adds the "
+                    "account name to cla/v2/signatures.json on the cla-signatures branch and runs this check again.")
+              sys.exit(1)
+          print("CLA: every commit author is covered.")
+          PY
+{% endraw %}
+{% endmacro %}

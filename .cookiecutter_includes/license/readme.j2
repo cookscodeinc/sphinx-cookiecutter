@@ -1,0 +1,55 @@
+{#
+# readme.j2 for cookiecutter-cookiecutter
+#
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026, Jared W. Cook
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as
+# published by the Free Software Foundation, either version 3 of the
+# License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#}
+
+{% macro create(
+    license,
+    copyright,
+    company,
+    email
+) %}
+  {#
+    Renders the license section of a README, so it names the same license as LICENSE.md.
+
+    Args:
+      license (str): The SPDX identifier (e.g., 'MIT', 'BSD-3-Clause').
+      copyright (str): The copyright holder line (e.g., '2026 Jane Doe').
+      company (str): The company, or none.
+      email (str): The contact address.
+
+    Returns:
+        str: The license section as Markdown.
+  #}
+## License
+
+{{ copyright }}
+
+{% if license == 'LicenseRef-CooksCodeInc-Source-Code-Commercial' %}
+This project is licensed under the **Cook's Code, Inc. Source Code Commercial Licence** (see [LICENSE.md](LICENSE.md)).
+{% else %}
+This project is licensed under the **{{ license }} License**.
+See the [LICENSE](LICENSE.md) file for the full license text.
+{% endif %}
+{% if license == 'AGPL-3.0-or-later' and company == "Cook's Code, Inc." %}
+
+This code is also available under a commercial licence from Cook's Code, Inc.: {{ email }}.
+{% endif %}
+
+{{ "SPDX-License-" ~ "Identifier: " ~ license }}
+{% endmacro %}

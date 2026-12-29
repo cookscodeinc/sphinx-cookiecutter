@@ -25,6 +25,7 @@
 {% import '.cookiecutter_includes/license/bsd-3-clause.j2' as _bsd_3_clause with context %}
 {% import '.cookiecutter_includes/license/gpl-3.0.j2' as _gpl_3_0 with context %}
 {% import '.cookiecutter_includes/license/mit.j2' as _mit with context %}
+{% import '.cookiecutter_includes/license/source-code-commercial-1.0.j2' as _source_code_commercial with context %}
 {% import '.cookiecutter_includes/license/unlicense.j2' as _unlicense with context %}
 
 {% set zero_bsd = _0bsd %}
@@ -34,6 +35,7 @@
 {% set bsd_3_clause = _bsd_3_clause %}
 {% set gpl_3_0 = _gpl_3_0 %}
 {% set mit = _mit %}
+{% set source_code_commercial = _source_code_commercial %}
 {% set unlicense = _unlicense %}
 
 {%- macro spdx(
@@ -88,6 +90,8 @@
         {{- gpl_3_0.license_header -}}
     {%- elif license == "MIT" -%}
         {{- mit.license_header -}}
+    {%- elif license in source_code_commercial.spdx -%}
+        {{- source_code_commercial.license_header -}}
     {%- elif license == "Unlicense" -%}
         {{- unlicense.license_header -}}
     {%- endif -%}
@@ -151,6 +155,8 @@
         {{- gpl_3_0.license -}}
     {% elif license == 'MIT' %}
         {{- mit.license(copyright) -}}
+    {% elif license in source_code_commercial.spdx %}
+        {{- source_code_commercial.license -}}
     {% elif license == 'Unlicense' %}
         {{- unlicense.license -}}
     {% endif %}

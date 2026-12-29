@@ -200,6 +200,7 @@ def generate_starter(context: dict[str, Any], root: Path) -> None:
     files.update(
         {
             "LICENSE.md": "common/LICENSE.md.j2",
+            "README.md": "common/README.md.j2",
             "pyproject.toml": "common/pyproject.toml.j2",
             ".gitignore": "common/gitignore.j2",
             "STARTER.md": "common/STARTER.md.j2",
@@ -216,6 +217,11 @@ def generate_starter(context: dict[str, Any], root: Path) -> None:
         path.format(package=package): env.get_template(f"{STARTER}/{asset}").render()
         for path, asset in files.items()
     }
+    # A README that is only a title makes room for the one that states the license.
+    readme = root / "README.md"
+    title = f"# {cc['project_name']}\n"
+    if readme.is_file() and readme.read_text(encoding="utf-8") == title:
+        readme.unlink()
     for path, content in rendered.items():
         seed(root, path, content)
     # Preserve the saved inputs for explicit future template-upgrade commands.

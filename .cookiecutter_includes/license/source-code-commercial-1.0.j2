@@ -1,0 +1,163 @@
+{#
+# source-code-commercial-1.0.j2 for cookiecutter-cookiecutter
+#
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026, Jared W. Cook
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as
+# published by the Free Software Foundation, either version 3 of the
+# License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#}
+
+{% set spdx = ["LicenseRef-CooksCodeInc-Source-Code-Commercial"] %}
+
+{% set license_header %}
+It is licensed under the Cook's Code, Inc. Source Code Commercial Licence: see LICENSE.md.
+{% endset %}
+
+{% set license %}
+# Cook's Code, Inc. Source Code Commercial Licence
+
+Version 1.0, December 2026
+
+This licence is an agreement between Cook's Code, Inc., a Delaware corporation ("we", "us"), and the person, company or
+organisation that buys it ("the Licensee", "you"). By buying, downloading or using the Licensed Code under this licence, you agree to it. If
+you accept for a company or organisation, you confirm that you may bind it. If you do not agree, do not download or use
+the Licensed Code.
+
+## 1. Definitions
+
+- **Licensed Code:** the source code, templates, Ansible collections, playbooks, documentation and updates named in
+  your Order, including any private code you bought access to.
+- **Private code:** Licensed Code that Cook's Code, Inc. does not publish under an open-source licence. Private code is
+  available only under this licence.
+- **Plan:** the plan named in your Order, with its number of Developers.
+- **Developer:** one named person at the Licensee, or working for it under contract, who uses or changes the Licensed
+  Code.
+- **Your Product:** software, a service, a deliverable for a client, or an internal system that you make and that
+  includes or was generated from the Licensed Code, together with substantial work of your own.
+- **Order:** your purchase through our online store, or a signed order form with us.
+- **Term:** the period you have paid for, monthly or yearly, as your Order says.
+
+## 2. What you may do
+
+During the Term we grant you a worldwide, non-exclusive, non-transferable licence to:
+
+1. use, copy and change the Licensed Code, by up to the number of Developers in your Plan;
+2. run the Licensed Code on the systems you own or manage, for your own business and for your clients;
+3. include the Licensed Code, changed or not, in Your Products, and use projects generated from the templates, for
+   your own business and your clients;
+4. distribute and sell Your Products, in source or binary form, under terms of your choosing, without the obligations
+   of the GNU Affero General Public License or the GNU General Public License (for example, without publishing your
+   changes or your source code);
+5. let your clients use, keep and change the parts of the Licensed Code that are inside one of Your Products that you
+   delivered to them, as part of that product.
+
+## 3. What you may not do
+
+1. sell, give away, publish or sublicense the Licensed Code on its own, or as a template, collection or kit that
+   competes with ours. It must be part of one of Your Products, with substantial work of your own;
+2. publish private code, or let anyone other than your Developers see it, except as built into one of Your Products;
+3. remove or change copyright or licence notices in the Licensed Code's files;
+4. let more people use or change the Licensed Code than your Plan covers. To add Developers, change your Plan;
+5. share your store account, your download or your access to our private repositories with anyone who is not one of
+   your Developers;
+6. use the names or logos of Cook's Code, Inc. to market Your Products, except to say truthfully that they use our
+   templates or collections.
+
+## 4. When the Term ends
+
+- **Already released:** Your Products that you released or delivered during the Term may stay in use and on sale, with
+  the Licensed Code they contain.
+- **No new work:** after the Term you may not start new products with the Licensed Code under this licence, or ship
+  new versions of Your Products that add Licensed Code changed after the Term. You must stop using private code for
+  anything else and delete your other copies of it.
+- **Updates:** updates released during the Term are included. We are not required to release updates or to keep any
+  feature.
+- Code that we publish under an open-source licence stays available to you under that licence.
+
+## 5. Payment, taxes and refunds
+
+You pay through our online store, whose terms, including its handling of taxes and refunds, apply to your purchase, or
+as a signed order form says. If a payment is reversed or not made, the rights that depend on it end, and section 4
+applies.
+
+## 6. The open-source licence
+
+Some Licensed Code is also published by us under an open-source licence, as each repository states. This licence does
+not limit what that licence lets anyone do with that published code. It is a separate set of rights, and you may use
+that code under either one for each of Your Products. Private code is not published under an open-source licence, and
+nothing in this section applies to it.
+
+## 7. Ownership, contributions and third-party parts
+
+Cook's Code, Inc. and its licensors own the Licensed Code and all rights in it. You get a licence to use it, not
+ownership of it, and we keep all rights that we do not expressly give you. Third-party components included in or used
+by the Licensed Code (for example Ansible modules, Python packages or container images) come under their own licences,
+which this licence does not change. You are responsible for meeting them in Your Products. If you send us changes, they
+are a contribution under our Contributor License Agreement only if you sign it. If you send us ideas or feedback, we
+may use them freely, without owing you anything.
+
+## 8. Support
+
+We answer questions by email at <contact@cookscodeinc.com> as our time allows. No response time is promised.
+
+## 9. No warranty
+
+THE LICENSED CODE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT, TO THE FULLEST EXTENT THE LAW ALLOWS. You are
+responsible for testing Your Products, and for what the Licensed Code does to the systems you run it on.
+
+## 10. Limit of liability
+
+TO THE FULLEST EXTENT THE LAW ALLOWS, COOK'S CODE, INC. IS NOT LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL,
+CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR LOST DATA, PROFITS, REVENUE OR BUSINESS, ARISING FROM THE LICENSED CODE OR
+THIS LICENCE, EVEN IF WE WERE TOLD THEY MIGHT HAPPEN. OUR TOTAL LIABILITY IS LIMITED TO THE FEES YOU PAID UNDER THIS
+LICENCE IN THE 12 MONTHS BEFORE THE CLAIM. We give no indemnity. Some places do not allow these limits. There, they
+apply only as far as the law allows.
+
+## 11. Ending the licence early
+
+- You may end this licence at any time by not renewing. Section 4 then applies.
+- This licence ends if you break it and do not put things right within 30 days after we tell you in writing. If it
+  ends this way, the first point of section 4 does not apply: you must stop distributing Your Products that contain the
+  Licensed Code, and stop using and delete the Licensed Code.
+- Sections 3, 4, 7, 9, 10, 12 and 13 still apply after this licence ends.
+
+## 12. Law and courts
+
+The laws of the State of California, United States, govern this licence, without regard to their conflict-of-law
+rules. The state and federal courts in San Diego County, California, have exclusive jurisdiction over any dispute about
+it, unless the law where you are based gives you a right to your own courts that cannot be set aside by agreement.
+
+## 13. General
+
+- **Whole agreement:** this licence and your Order are the whole agreement between you and Cook's Code, Inc. about the
+  Licensed Code. Terms on your purchase order do not apply.
+- **Changes to this licence:** Cook's Code, Inc. may publish a new version of this licence at any time. We will post
+  the new version with the Licensed Code and send notice to the email address on your Order at least 30 days before it
+  takes effect. The new version applies to you from the start of your next renewal Term, or from the date you place a
+  new Order, whichever comes first. By renewing, placing a new Order, or continuing to use the Licensed Code after
+  that date, you agree to the new version. If you do not agree, you may end this licence by not renewing. Section 4
+  then applies, and the version in force when you released Your Products continues to govern those released products.
+- **Transfer:** you may transfer this licence only together with your whole business or the part of it that uses the
+  Licensed Code, and you must tell us. We may transfer it to a company that takes over the Licensed Code.
+- **Developer count:** when we ask, and no more than once a year, you will confirm to us in writing the number of
+  Developers who use the Licensed Code.
+- **Export:** you must follow the export and sanctions laws of the United States and of other countries that apply to
+  you.
+- **If a part is invalid,** the rest stays in force. If we do not enforce a part right away, we can still enforce it
+  later.
+- **Notices** to us go to <contact@cookscodeinc.com>. Notices to you go to the email address on your Order.
+
+Copyright © 2026 Cook's Code, Inc. All rights reserved.
+{% endset %}

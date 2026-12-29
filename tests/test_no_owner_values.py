@@ -37,6 +37,8 @@ HANDED_ON = (
 )
 # The licence keeps the author's copyright notice in copied source files.
 NOTICE = "spdx-filecopyrighttext: copyright (c) "
+# The approved licence text gives its licensor's contact address, and only that is allowed there.
+LICENSOR = "source-code-commercial-1.0.j2"
 
 
 def owner_values() -> tuple[str, set[str]]:
@@ -54,6 +56,7 @@ def owner_values() -> tuple[str, set[str]]:
 def leaks(*roots: Path) -> list[str]:
     """Name every line, and every file name, that holds one of the owner's values."""
     author, values = owner_values()
+    contact = json.loads((ROOT / RECORD).read_text())["email"].casefold()
     found = []
     for root in roots:
         for path in [root, *sorted(root.rglob("*"))]:
@@ -72,6 +75,8 @@ def leaks(*roots: Path) -> list[str]:
             text = text.replace(str(ROOT), "").replace(str(root.parent), "").casefold()
             for number, line in enumerate(text.splitlines(), 1):
                 kept = line.replace(author, "") if NOTICE in line else line
+                if path.name == LICENSOR:
+                    kept = kept.replace(f"<{contact}>", "")
                 if any(value in kept for value in values):
                     found.append(f"{name}:{number}")
     return found

@@ -115,7 +115,7 @@ requirements-parser==0.13.1
 rich==15.0.0
 rich-click==1.9.9
 roman-numerals==4.1.0
-ruff==0.17.6
+ruff==0.17.8
 setuptools==84.2.1
 shellingham==1.5.4
 smmap==5.0.3

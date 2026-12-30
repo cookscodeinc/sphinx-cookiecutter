@@ -62,7 +62,7 @@ jobs:
           set -euo pipefail
           actual=$(gh api --method GET "repos/$GITHUB_REPOSITORY/contents/cla/v2/agreement.md" \
             -f ref="$AGREEMENT_BRANCH" --jq .sha)
-          if [[ "$actual" != "9c5f50302e10db79520a601ed1792be01ba34c72" ]]; then
+          if [[ "$actual" != "60acf46187a37ea690ebeb7ae2336af4304427d1" ]]; then
             echo "CLA V2 agreement is not the reviewed version." >&2
             exit 1
           fi
@@ -123,13 +123,13 @@ jobs:
           # New agreement versions require separate signature records.
           path-to-signatures: "cla/v2/signatures.json"
           path-to-document: "https://github.com/${{ github.repository }}/blob/\
-            ${{ github.event.repository.default_branch }}/cla/v2/agreement.md"
+${{ github.event.repository.default_branch }}/cla/v2/agreement.md"
           # This branch must allow signature commits from GITHUB_TOKEN.
           branch: "cla-signatures"
           # Exact account names only; do not exempt arbitrary usernames containing "bot".
           allowlist: "jcook3701,cookscodeinc-bot,github-actions[bot],dependabot[bot]"
           custom-pr-sign-comment: "I have read the sphinx-cookiecutter CLA v2.0 and I hereby sign the CLA"
-          create-file-commit-message: "chore(CLA): Create v2 signature records."
-          signed-commit-message: "chore(CLA): $contributorName has signed the v2 CLA."
+          create-file-commit-message: "chore(CLA): Create signature records."
+          signed-commit-message: "chore(CLA): $contributorName has signed the CLA."
           lock-pullrequest-aftermerge: true
           use-dco-flag: false

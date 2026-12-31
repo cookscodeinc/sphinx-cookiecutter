@@ -1,0 +1,6 @@
+{#- Folders of the maker's computer are not recorded; project-upgrade reads the address in _template. -#}
+{%- set record = dict(cookiecutter.items() | rejectattr(0, "in", ["_output_dir", "_repo_dir"])) -%}
+{%- if ":" not in record._template -%}
+{%- do record.update({"_template": "https://github.com/cookscodeinc/sphinx-cookiecutter.git"}) -%}
+{%- endif -%}
+{{ record | jsonify }}
